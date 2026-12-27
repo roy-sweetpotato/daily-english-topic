@@ -1,0 +1,56 @@
+name: Daily US Icebreaker
+
+on:
+  schedule:
+    # 21:45 UTC = 06:45 JST (starts slightly early to absorb GitHub Actions queue delay so it's ready by 07:00 JST)
+    - cron: "45 21 * * *"
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: "本日の記事が既にある場合も上書き再生成する"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-us-icebreaker
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate daily US Icebreaker topic
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FORCE_REGENERATE: ${{ github.event.inputs.force_regenerate || 'false' }}
+        run: python scripts/generate_daily_topic.py
+
+      - name: Commit and push updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily_topics past_topics.md index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            TODAY_JST=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+            git commit -m "chore: daily US icebreaker (${TODAY_JST})"
+            git push
+          fi
