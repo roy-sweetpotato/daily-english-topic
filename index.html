@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="US Icebreaker" />
+  <title>Daily US Workplace Icebreaker</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --border: #e5e0d5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3.5rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    header { margin-bottom: 1.25rem; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .latest-card {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.75rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .latest-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .latest-card h2 { margin: 0 0 0.35rem; font-size: 1.5rem; line-height: 1.3; }
+    .latest-sub { margin: 0 0 1.2rem; color: #d1d5db; font-size: 0.93rem; }
+
+    .cta-btn {
+      display: inline-block;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    .cta-btn:hover { background: #fbbf24; }
+
+    .archive-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .archive-section h3 { margin: 0 0 0.9rem; font-size: 1.05rem; color: var(--text); }
+    ul.archive-list { list-style: none; margin: 0; padding: 0; }
+    ul.archive-list li { border-top: 1px solid var(--border); }
+    ul.archive-list li:first-child { border-top: none; }
+
+    ul.archive-list a {
+      display: block;
+      padding: 0.85rem 0.4rem;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 8px;
+    }
+
+    ul.archive-list a:hover { background: #faf8f4; }
+    .date { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.15rem; }
+    .item-title { display: block; font-weight: 700; font-size: 1.02rem; color: #111827; }
+    .item-sub { display: block; font-size: 0.86rem; color: var(--muted); margin-top: 0.1rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily US Workplace Icebreaker</h1>
+      <p>毎朝7:00（JST）自動更新 — 米国で今話題の映画・ドラマ1本＋英語フレーズ＆語句解説</p>
+    </header>
+
+    <section class="latest-card">
+      <div class="latest-badge">LATEST · 2026-12-27</div>
+      <h2>The Further Mis-Adventures of Cliff Booth</h2>
+      <p class="latest-sub">邦題：『ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース』／ Netflix独占配信中</p>
+      <a class="cta-btn" href="daily_topics/2026-12-27_topic.html">今日のトピックを読む →</a>
+    </section>
+
+    <section class="archive-section">
+      <h3>アーカイブ一覧</h3>
+      <ul class="archive-list">
+        <li>
+          <a href="daily_topics/2026-12-27_topic.html">
+            <span class="date">2026-12-27</span>
+            <span class="item-title">The Further Mis-Adventures of Cliff Booth</span>
+            <span class="item-sub">邦題：『ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース』／ Netflix独占配信中</span>
+          </a>
+        </li>
+        <li>
+          <a href="daily_topics/2026-12-20_topic.html">
+            <span class="date">2026-12-20</span>
+            <span class="item-title">Avengers: Doomsday</span>
+            <span class="item-sub">邦題：『アベンジャーズ／ドゥームズデイ』 ／ 劇場公開中（2026年12月18日・日米同時公開）</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Last updated: 2026-12-27 10:30 JST
+    </footer>
+  </div>
+</body>
+</html>

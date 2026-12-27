@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2026-12-20 US Workplace Icebreaker — Avengers: Doomsday</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .top-nav a:hover { text-decoration: underline; }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 { margin: 0 0 0.35rem; font-size: 1.6rem; line-height: 1.3; }
+    header.hero .subtitle { margin: 0; color: #d1d5db; font-size: 0.94rem; }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 { margin: 1.35rem 0 0.6rem; font-size: 1.02rem; color: #111827; }
+    h4 { margin: 1.05rem 0 0.45rem; font-size: 0.95rem; color: #374151; }
+
+    .meta-grid { display: grid; grid-template-columns: 150px 1fr; gap: 0.55rem 1rem; margin: 0; }
+    .meta-grid dt { font-weight: 700; color: var(--muted); font-size: 0.92rem; }
+    .meta-grid dd { margin: 0; font-size: 0.97rem; }
+
+    p { margin: 0.5rem 0; }
+    ol.points { margin: 0; padding-left: 1.35rem; }
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+    .point-title { display: block; font-weight: 700; color: #111827; margin-bottom: 0.25rem; }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title { font-size: 0.84rem; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; margin: 0 0 0.45rem; }
+    .vocab-list { margin: 0; padding-left: 1.15rem; font-size: 0.93rem; }
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 1.75rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2026-12-20_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2026-12-20</div>
+      <h1><em>Avengers: Doomsday</em></h1>
+      <p class="subtitle">邦題：『アベンジャーズ／ドゥームズデイ』 ／ 劇場公開中（2026年12月18日・日米同時公開）</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>Avengers: Doomsday</em>（『アベンジャーズ／ドゥームズデイ』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>劇場公開中（2026年12月18日・日米同時公開／Disney・Marvel）</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>
+          同日公開の『Dune: Part Three』と合わせた <strong>"Dunesday"</strong> 現象を巻き起こし、北米初週末で史上最大規模（約3.77億ドル見込み）の興行記録を叩き出しています。興収は爆発的な一方で批評家の評価は真っ二つに割れており、週明けのアメリカの職場で「もう観た？どうだった？」と真っ先に話題に上る1本です。
+        </dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>
+        かつてアイアンマンとして世界を救ったロバート・ダウニー・Jr.が、今度はマーベル屈指の宿敵「ドクター・ドゥーム」としてMCUに電撃復帰。マルチバース規模の危機が迫る中、新世代のアベンジャーズに加え、ファンタスティック・フォーや往年の『X-MEN』シリーズのキャラクターたちまで総勢30名以上のヒーローが作品の枠を超えて集結します。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">「RDJの悪役復帰＆“トニーと同じ顔”論争」と周辺ネタ</span>
+          アイアンマンと全く同じ顔のヴィランという大胆な設定をめぐり、SNSでは「天才的な仕掛け」派と「ノスタルジー頼みのネタ切れ」派で激しい議論が勃発。また、プレミアでRDJが着用した約43万ドルの特注ドゥーム腕時計や、「撮影中にラトビア出身のホテル従業員の話し方を録音してアクセントを調整した」という裏話も笑える鉄板ネタになっています。
+        </li>
+        <li>
+          <span class="point-title">「マーベル予習（Marvel Homework）問題」と“Dunesday”現象</span>
+          旧『X-MEN』勢まで30人以上のヒーローが一堂に会するボリューム感から、SNSでは『スマブラ』の「全員参戦」パロディや、「全部理解するにはマーベル学の大学院が必要」という自虐ミームが大流行。同日公開の『Dune: Part Three』とハシゴ観賞する <strong>"Dunesday"</strong>（『バーベンハイマー』の再来）に挑戦したかどうかも、一気に距離が縮まる話題です。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Quick check before we dive in—did anyone survive a 'Dunesday' double feature this weekend, or catch <em>Avengers: Doomsday</em>? My whole feed has been non-stop Robert Downey Jr. memes since Friday."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">dive in</code>：本題に入る（会議の開始時によく使うカジュアルな切り出し表現）。</li>
+            <li><code class="term">double feature</code>：映画の2本立て観賞（ここでは『Dune 3』と『Doomsday』のハシゴ）。</li>
+            <li><code class="term">survive ~</code>：「〜を乗り切る」。長尺映画2本連続をユーモラスに表す口語表現。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "I keep seeing completely split reactions to <em>Avengers: Doomsday</em>—some people are thrilled to have Robert Downey Jr. back as Doctor Doom, and others feel like you need a PhD in Marvel homework just to keep up. Where do you land on it?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">split reactions</code>：真っ二つに割れた評価・反応。</li>
+            <li><code class="term">keep up</code>：（複雑なストーリーや流れに）ついていく。</li>
+            <li><code class="term">Where do you land on it?</code>：「あなたはどう思う？どっち派？」。意見が割れる話題で相手の立場を自然に聞く定番イディオム。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>パターンA（賛否・ツッコミで盛り上がるとき）</h4>
+        <blockquote class="en-phrase">
+          "Totally—it really feels like half the fun with Marvel movies now is debating them afterward. Honestly, hearing about the wild casting and memes almost makes it more entertaining than the plot itself."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">half the fun is ~</code>：「〜こそ醍醐味の半分だ」。本編以外の盛り上がりを楽しむときの定番表現。</li>
+            <li><code class="term">wild</code>：ぶっ飛んだ、度肝を抜くような（ポジティブにもツッコミにも使える口語）。</li>
+          </ul>
+        </div>
+
+        <h4>パターンB（旧作ファン目線・懐かしさで盛り上がるとき）</h4>
+        <blockquote class="en-phrase">
+          "Oh, I get that completely. Seeing that many legacy characters share the screen is pure nostalgia—no wonder the box office numbers went completely off the charts."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">legacy characters</code>：過去シリーズ・旧作から受け継がれる往年のキャラクターたち。</li>
+            <li><code class="term">off the charts</code>：規格外、グラフを突き抜けるほど驚異的な（記録や数字を褒めるイディオム）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2026-12-20 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
