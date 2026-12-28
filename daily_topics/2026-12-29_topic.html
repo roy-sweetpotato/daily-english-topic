@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2026-12-29 US Workplace Icebreaker — Severance</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    header.hero .subtitle {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 0.94rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-grid dd {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    p { margin: 0.5rem 0; }
+
+    ol.points {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+
+    .point-title {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 0 0 0.45rem;
+    }
+
+    .vocab-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2026-12-29_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2026-12-29</div>
+      <h1><em>Severance</em></h1>
+      <p class="subtitle">邦題：『セヴェランス』 ／ Apple TV+独占配信中</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>Severance</em>（『セヴェランス』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>Apple TV+独占配信中</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>仕事と私生活の記憶を脳内手術で完全に分断するディストピア職場の不穏な展開が、現代のリモートワークや燃え尽き症候群と重なり、米国ビジネス層の間で熱狂的な支持を集めています。シーズン間の謎解き考察やオフィスの不条理なルールがLinkedInやX上でバイラル化し、職場での鉄板トークテーマとなっています。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>謎めいた巨大バイオテクノロジー企業ルーモン・インダストリーズで働くマークは、脳にインプラントを埋め込み仕事中の記憶（イニー）と私生活の記憶（アウティー）を完全に切り離す「切断（セヴェランス）」手術を受けます。しかし、失踪したはずの元同僚が私生活の前に現れたことで、会社が隠す不穏な真実が徐々に暴かれていきます。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">究極のワークライフバランスへの共感と恐怖</span>
+          「仕事のストレスを家に持ち帰らない」という設定は一見魅力的ですが、オフィス側の人格（イニー）にとっては出社即退社なしの永遠の労働地獄である点が、労働環境や働き方を巡る議論として同僚間で深く盛り上がります。
+        </li>
+        <li>
+          <span class="point-title">ルーモン社特有の奇妙な社内リワードと名台詞</span>
+          「ワッフル・パーティー」や「メロン・バー」などの異様な福利厚生、そして「Please try to enjoy each fact equally（すべての事実を平等にお楽しみください）」といった無機質なマネジメント用語が、日常の過密業務を自嘲する格好の社内ミームとして使われています。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Hey folks, before we dive in, watching Severance lately has really made me appreciate that my Innie and Outie are still on speaking terms."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">dive in</code>：本題に入る、作業に没頭する。会議開始時の切り替えとして極めて頻出。</li>
+            <li><code class="term">Innie and Outie</code>：作中の造語で「社内人格（イニー）」と「社外人格（アウティー）」のこと。比喩として日常会話でも通じる。</li>
+            <li><code class="term">on speaking terms</code>：口をきく間柄である、良好な関係を保っている。不仲ではない状態を表す定番イディオム。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "Hypothetically speaking, if our company offered a fully paid severance procedure, would you pull the trigger or run for the hills?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">hypothetically speaking</code>：仮定の話として言えば。議論を安全に広げるための前置き表現。</li>
+            <li><code class="term">pull the trigger</code>：引き金を引く、転じて「重大な決断を下す」「実行に移す」という意味の口語表現。</li>
+            <li><code class="term">run for the hills</code>：一目散に逃げ出す、全力で避ける。危険や面倒を察知した際の誇張表現。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>相手が「絶対に手術は受けたくない」と強く否定したとき</h4>
+        <blockquote class="en-phrase">
+          "I hear you loud and clear. That level of compartmentalization honestly feels like a corporate nightmare dressed up as self-care."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">hear someone loud and clear</code>：相手の意見やニュアンスが痛いほどよく分かる、大賛成であるという強い共感。</li>
+            <li><code class="term">compartmentalization</code>：（心理学用語）区画化、思考や感情の切り離し。ビジネスシーンでも公私混同を避ける文脈で頻出。</li>
+            <li><code class="term">dressed up as</code>：〜を装った、〜という名目の。実態とは異なる美辞麗句を批判する表現。</li>
+          </ul>
+        </div>
+
+        <h4>相手が物語の不気味な世界観や謎解きを絶賛したとき</h4>
+        <blockquote class="en-phrase">
+          "Totally. The way they capture that sterile, liminal office dread is spot-on—it really keeps you on the edge of your seat."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">sterile</code>：無機質な、殺風景な。オフィスの冷たい閉塞感を表現する形容詞。</li>
+            <li><code class="term">liminal dread</code>：境界的空間（無人の廊下や深夜のオフィスなど）特有の不気味さや不安感。</li>
+            <li><code class="term">spot-on</code>：完全に的を射ている、寸分違わず正確である。</li>
+            <li><code class="term">on the edge of one&#x27;s seat</code>：ハラハラして身を乗り出している、展開から目が離せない。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2026-12-29 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
