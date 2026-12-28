@@ -133,12 +133,216 @@ def build_prompt(date_str: str, recent_topics: list[str]) -> str:
 
 注意点:
 - 各フレーズの `vocab` には、その英文に含まれるネイティブ特有のイディオム、口語表現、スラング、頻出しない単語など、日本の英語学習者が直感的に意味を取りにくい表現を3〜5個ピックアップして丁寧に解説してください。
+- `vocab` の各要素は必ず `{{"term": "...", "meaning": "..."}}` のJSONオブジェクト形式にし、`["term", "meaning"]` のような配列形式にはしないでください。`talking_points` の各要素も必ず `{{"title": "...", "detail": "..."}}` のJSONオブジェクト形式にしてください。
 - 存在しない作品や架空の配信日・キャストを捏造せず、確実に実在する作品と広く知られている話題・評価に基づいて書いてください。
 """
 
 
+def _as_str(value: Any, joiner: str = " ") -> str:
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, (list, tuple)):
+        parts = [_as_str(v, joiner=joiner) for v in value]
+        return joiner.join(p for p in parts if p).strip()
+    if isinstance(value, dict):
+        for key in ("text", "value", "english", "content", "detail", "title", "name"):
+            if key in value and value[key]:
+                return _as_str(value[key], joiner=joiner)
+        return json.dumps(value, ensure_ascii=False)
+    return str(value).strip()
+
+
+def normalize_vocab(raw_vocab: Any) -> list[dict[str, str]]:
+    """Normalize vocab into a list of {'term': str, 'meaning': str} dicts regardless of shape."""
+    result: list[dict[str, str]] = []
+    if not raw_vocab:
+        return result
+
+    if isinstance(raw_vocab, dict):
+        # Either a single {'term': ..., 'meaning': ...} object or a {term: meaning} mapping.
+        if any(k in raw_vocab for k in ("term", "word", "phrase", "idiom", "expression")):
+            items: list[Any] = [raw_vocab]
+        else:
+            items = [{"term": k, "meaning": v} for k, v in raw_vocab.items()]
+    elif isinstance(raw_vocab, (list, tuple)):
+        items = list(raw_vocab)
+    elif isinstance(raw_vocab, str):
+        items = [line for line in raw_vocab.splitlines() if line.strip()]
+    else:
+        return result
+
+    for entry in items:
+        if isinstance(entry, dict):
+            term = ""
+            meaning = ""
+            for k in ("term", "word", "phrase", "idiom", "expression", "key"):
+                if entry.get(k):
+                    term = _as_str(entry[k])
+                    break
+            for k in ("meaning", "explanation", "definition", "description", "japanese", "note", "value"):
+                if entry.get(k):
+                    meaning = _as_str(entry[k])
+                    break
+            if not term and not meaning and len(entry) == 1:
+                only_k, only_v = next(iter(entry.items()))
+                term = _as_str(only_k)
+                meaning = _as_str(only_v)
+            if term or meaning:
+                result.append({"term": term or "表現", "meaning": meaning})
+        elif isinstance(entry, (list, tuple)):
+            # Handle nested list e.g. [["jump in", "本題に入る"]] or flat ["jump in", "本題に入る"].
+            if len(entry) == 1 and isinstance(entry[0], (dict, list, tuple)):
+                result.extend(normalize_vocab(entry[0]))
+            elif len(entry) >= 2 and not isinstance(entry[0], (dict, list, tuple)):
+                term = _as_str(entry[0])
+                meaning = _as_str(entry[1:], joiner=" / ")
+                if term or meaning:
+                    result.append({"term": term or "表現", "meaning": meaning})
+            elif len(entry) == 1:
+                result.extend(normalize_vocab(_as_str(entry[0])))
+            else:
+                for sub in entry:
+                    result.extend(normalize_vocab([sub]))
+        elif isinstance(entry, str):
+            text = entry.strip().lstrip("-•*・ ").strip()
+            if not text:
+                continue
+            parts = re.split(r"\s*(?:：|:| - | — )\s*", text, maxsplit=1)
+            if len(parts) == 2:
+                result.append({"term": parts[0].strip("`\"' "), "meaning": parts[1].strip()})
+            else:
+                result.append({"term": text.strip("`\"' "), "meaning": ""})
+
+    return result
+
+
+def normalize_talking_points(raw_points: Any) -> list[dict[str, str]]:
+    """Normalize talking_points into a list of {'title': str, 'detail': str} dicts."""
+    if isinstance(raw_points, dict):
+        items: list[Any] = [
+            {"title": k, "detail": v} if not isinstance(v, dict) else {"title": v.get("title") or k, "detail": v.get("detail") or v.get("description") or ""}
+            for k, v in raw_points.items()
+        ]
+    elif isinstance(raw_points, (list, tuple)):
+        items = list(raw_points)
+    elif isinstance(raw_points, str):
+        items = [line for line in raw_points.splitlines() if line.strip()]
+    else:
+        items = []
+
+    result: list[dict[str, str]] = []
+    for idx, point in enumerate(items, start=1):
+        if isinstance(point, dict):
+            title = ""
+            detail = ""
+            for k in ("title", "heading", "topic", "point", "name"):
+                if point.get(k):
+                    title = _as_str(point[k])
+                    break
+            for k in ("detail", "description", "content", "body", "text", "explanation"):
+                if point.get(k):
+                    detail = _as_str(point[k])
+                    break
+            if title or detail:
+                result.append({"title": title or f"話題ポイント{idx}", "detail": detail})
+        elif isinstance(point, (list, tuple)):
+            if len(point) >= 2:
+                result.append({"title": _as_str(point[0]) or f"話題ポイント{idx}", "detail": _as_str(point[1:], joiner=" ")})
+            elif len(point) == 1:
+                result.append({"title": f"話題ポイント{idx}", "detail": _as_str(point[0])})
+        elif isinstance(point, str):
+            text = point.strip().lstrip("1234567890.-•*・ ").strip()
+            parts = re.split(r"\s*(?:：|:)\s*", text, maxsplit=1)
+            if len(parts) == 2:
+                result.append({"title": parts[0].strip(), "detail": parts[1].strip()})
+            elif text:
+                result.append({"title": f"話題ポイント{idx}", "detail": text})
+    return result
+
+
+def normalize_phrase_item(raw_item: Any, default_label: str = "") -> dict[str, Any]:
+    """Normalize a phrase item into {'label': str, 'english': str, 'vocab': list[dict]}."""
+    label = default_label
+    english = ""
+    vocab: list[dict[str, str]] = []
+
+    if isinstance(raw_item, dict):
+        if raw_item.get("label"):
+            label = _as_str(raw_item["label"])
+        for k in ("english", "phrase", "sentence", "text", "quote"):
+            if raw_item.get(k):
+                english = _as_str(raw_item[k])
+                break
+        for k in ("vocab", "vocabulary", "notes", "explanations", "idioms", "words"):
+            if k in raw_item and raw_item[k] is not None:
+                vocab = normalize_vocab(raw_item[k])
+                break
+    elif isinstance(raw_item, (list, tuple)):
+        if len(raw_item) == 1 and isinstance(raw_item[0], dict):
+            return normalize_phrase_item(raw_item[0], default_label=default_label)
+        if len(raw_item) >= 3 and isinstance(raw_item[0], str) and isinstance(raw_item[1], str):
+            label = _as_str(raw_item[0]) or default_label
+            english = _as_str(raw_item[1])
+            vocab = normalize_vocab(raw_item[2])
+        elif len(raw_item) >= 2:
+            english = _as_str(raw_item[0])
+            vocab = normalize_vocab(raw_item[1])
+        elif len(raw_item) == 1:
+            english = _as_str(raw_item[0])
+    elif isinstance(raw_item, str):
+        english = raw_item.strip()
+
+    item: dict[str, Any] = {"english": english, "vocab": vocab}
+    if label:
+        item["label"] = label
+    return item
+
+
+def normalize_topic_data(raw: Any) -> dict[str, Any]:
+    """Normalize model JSON output into the strict dict structure expected by renderers."""
+    if isinstance(raw, list) and raw and isinstance(raw[0], dict):
+        raw = raw[0]
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected top-level JSON object, got {type(raw).__name__}")
+
+    phrases_raw = raw.get("phrases")
+    if not isinstance(phrases_raw, dict):
+        raise ValueError("Missing or invalid 'phrases' object.")
+
+    reactions_raw = phrases_raw.get("reactions")
+    reactions_list: list[dict[str, Any]] = []
+    if isinstance(reactions_raw, dict):
+        for idx, (k, v) in enumerate(reactions_raw.items(), start=1):
+            reactions_list.append(
+                normalize_phrase_item(v, default_label=_as_str(k) or f"パターン{idx}")
+            )
+    elif isinstance(reactions_raw, (list, tuple)):
+        for idx, item in enumerate(reactions_raw, start=1):
+            default_lbl = f"パターン{'A' if idx == 1 else 'B' if idx == 2 else idx}"
+            reactions_list.append(normalize_phrase_item(item, default_label=default_lbl))
+    elif isinstance(reactions_raw, str) and reactions_raw.strip():
+        reactions_list.append(normalize_phrase_item(reactions_raw, default_label="パターンA"))
+
+    normalized: dict[str, Any] = {
+        "original_title": _as_str(raw.get("original_title")),
+        "japanese_title": _as_str(raw.get("japanese_title")),
+        "platform_status": _as_str(raw.get("platform_status")),
+        "why_trending": _as_str(raw.get("why_trending"), joiner="\n"),
+        "synopsis": _as_str(raw.get("synopsis"), joiner="\n"),
+        "talking_points": normalize_talking_points(raw.get("talking_points")),
+        "phrases": {
+            "meeting_opener": normalize_phrase_item(phrases_raw.get("meeting_opener")),
+            "dinner_question": normalize_phrase_item(phrases_raw.get("dinner_question")),
+            "reactions": reactions_list,
+        },
+    }
+    return normalized
+
+
 def extract_json(raw_text: str) -> dict[str, Any]:
-    """Extract a JSON object from model text output."""
+    """Extract, normalize, and validate a JSON object from model text output."""
     text = raw_text.strip()
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.DOTALL)
     if fenced:
@@ -149,29 +353,31 @@ def extract_json(raw_text: str) -> dict[str, Any]:
         if start == -1 or end == -1 or end <= start:
             raise ValueError("No JSON object found in model output.")
         candidate = text[start : end + 1]
-    data = json.loads(candidate)
+    raw_data = json.loads(candidate)
+    data = normalize_topic_data(raw_data)
     validate_topic_data(data)
     return data
 
 
 def validate_topic_data(data: dict[str, Any]) -> None:
-    required_top = [
+    required_str = [
         "original_title",
         "platform_status",
         "why_trending",
         "synopsis",
-        "talking_points",
-        "phrases",
     ]
-    for key in required_top:
-        if key not in data:
-            raise ValueError(f"Missing required key: {key}")
+    for key in required_str:
+        if not data.get(key):
+            raise ValueError(f"Missing or empty required field: {key}")
+    if not data.get("talking_points"):
+        raise ValueError("Missing talking_points.")
     phrases = data["phrases"]
-    for key in ("meeting_opener", "dinner_question", "reactions"):
-        if key not in phrases:
-            raise ValueError(f"Missing phrases.{key}")
-    if not isinstance(phrases["reactions"], list) or len(phrases["reactions"]) < 2:
-        raise ValueError("phrases.reactions must contain at least 2 items.")
+    if not phrases["meeting_opener"].get("english"):
+        raise ValueError("Missing phrases.meeting_opener.english")
+    if not phrases["dinner_question"].get("english"):
+        raise ValueError("Missing phrases.dinner_question.english")
+    if not phrases["reactions"] or not phrases["reactions"][0].get("english"):
+        raise ValueError("Missing phrases.reactions")
 
 
 def is_transient_error(exc: Exception) -> bool:
@@ -276,6 +482,72 @@ def generate_across_models(
     raise RuntimeError(f"All Gemini models failed ({label}). Last error: {last_error}")
 
 
+def build_response_schema(types: Any) -> Any:
+    """Build a strict Gemini response_schema so arrays/objects match our exact contract."""
+    vocab_item = types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "term": types.Schema(type=types.Type.STRING),
+            "meaning": types.Schema(type=types.Type.STRING),
+        },
+        required=["term", "meaning"],
+    )
+    phrase_obj = types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "english": types.Schema(type=types.Type.STRING),
+            "vocab": types.Schema(type=types.Type.ARRAY, items=vocab_item),
+        },
+        required=["english", "vocab"],
+    )
+    reaction_obj = types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "label": types.Schema(type=types.Type.STRING),
+            "english": types.Schema(type=types.Type.STRING),
+            "vocab": types.Schema(type=types.Type.ARRAY, items=vocab_item),
+        },
+        required=["label", "english", "vocab"],
+    )
+    point_obj = types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "title": types.Schema(type=types.Type.STRING),
+            "detail": types.Schema(type=types.Type.STRING),
+        },
+        required=["title", "detail"],
+    )
+    return types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "original_title": types.Schema(type=types.Type.STRING),
+            "japanese_title": types.Schema(type=types.Type.STRING),
+            "platform_status": types.Schema(type=types.Type.STRING),
+            "why_trending": types.Schema(type=types.Type.STRING),
+            "synopsis": types.Schema(type=types.Type.STRING),
+            "talking_points": types.Schema(type=types.Type.ARRAY, items=point_obj),
+            "phrases": types.Schema(
+                type=types.Type.OBJECT,
+                properties={
+                    "meeting_opener": phrase_obj,
+                    "dinner_question": phrase_obj,
+                    "reactions": types.Schema(type=types.Type.ARRAY, items=reaction_obj),
+                },
+                required=["meeting_opener", "dinner_question", "reactions"],
+            ),
+        },
+        required=[
+            "original_title",
+            "japanese_title",
+            "platform_status",
+            "why_trending",
+            "synopsis",
+            "talking_points",
+            "phrases",
+        ],
+    )
+
+
 def call_gemini(date_str: str, recent_topics: list[str]) -> dict[str, Any]:
     from google.genai import types
 
@@ -295,8 +567,10 @@ def call_gemini(date_str: str, recent_topics: list[str]) -> dict[str, Any]:
 
     # Always run with google_search=OFF on the free tier to avoid grounding 429s.
     prompt = build_prompt(date_str, recent_topics)
+    schema = build_response_schema(types)
     gen_config = types.GenerateContentConfig(
         response_mime_type="application/json",
+        response_schema=schema,
         temperature=0.4,
     )
 
@@ -328,6 +602,7 @@ def call_gemini(date_str: str, recent_topics: list[str]) -> dict[str, Any]:
             contents=repair_prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
+                response_schema=schema,
                 temperature=0.0,
             ),
             label="json_repair",
@@ -369,17 +644,21 @@ def render_markdown(date_str: str, data: dict[str, Any]) -> str:
     phrases = data["phrases"]
     lines.extend(["", "## そのまま使える英語Ice Breakフレーズ", ""])
 
-    def append_phrase(heading: str, item: dict[str, Any], heading_level: str = "###") -> None:
+    def append_phrase(heading: str, item: Any, heading_level: str = "###") -> None:
+        normalized_item = normalize_phrase_item(item)
         lines.append(f"{heading_level} {heading}")
-        lines.append(f"> \"{item['english'].strip().strip('\"')}\"")
+        lines.append(f"> \"{normalized_item['english'].strip().strip('\"')}\"")
         lines.append("")
-        vocab = item.get("vocab") or []
+        vocab = normalize_vocab(normalized_item.get("vocab"))
         if vocab:
             lines.append("**語句・イディオム解説**")
             for entry in vocab:
                 term = entry["term"].strip()
                 meaning = entry["meaning"].strip()
-                lines.append(f"- **`{term}`**：{meaning}")
+                if meaning:
+                    lines.append(f"- **`{term}`**：{meaning}")
+                else:
+                    lines.append(f"- **`{term}`**")
             lines.append("")
 
     append_phrase("1. 会議冒頭で軽く振る一言（20秒で終わる表現）", phrases["meeting_opener"])
@@ -394,14 +673,18 @@ def render_markdown(date_str: str, data: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_vocab_html(vocab: list[dict[str, Any]]) -> str:
-    if not vocab:
+def render_vocab_html(vocab: Any) -> str:
+    entries = normalize_vocab(vocab)
+    if not entries:
         return ""
     items = []
-    for entry in vocab:
+    for entry in entries:
         term = html.escape(entry["term"].strip())
         meaning = html.escape(entry["meaning"].strip())
-        items.append(f'            <li><code class="term">{term}</code>：{meaning}</li>')
+        if meaning:
+            items.append(f'            <li><code class="term">{term}</code>：{meaning}</li>')
+        else:
+            items.append(f'            <li><code class="term">{term}</code></li>')
     items_html = "\n".join(items)
     return (
         '        <div class="vocab-box">\n'
