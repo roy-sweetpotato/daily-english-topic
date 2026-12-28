@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2026-12-28 US Workplace Icebreaker — Stranger Things 5</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    header.hero .subtitle {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 0.94rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-grid dd {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    p { margin: 0.5rem 0; }
+
+    ol.points {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+
+    .point-title {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 0 0 0.45rem;
+    }
+
+    .vocab-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2026-12-28_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2026-12-28</div>
+      <h1><em>Stranger Things 5</em></h1>
+      <p class="subtitle">邦題：『ストレンジャー・シングス 未知の世界 シーズン5』 ／ Netflix独占配信中（2025年11月26日最終章配信開始）</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>Stranger Things 5</em>（『ストレンジャー・シングス 未知の世界 シーズン5』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>Netflix独占配信中（2025年11月26日最終章配信開始）</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>完結を迎えたシリーズの壮大な結末と、80年代カルチャーを完全再現した圧倒的なスケール感が全米で社会現象となっています。最終回の怒涛の展開と謎の回収について、連日職場で熱い議論が交わされています。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>1980年代の田舎町ホーキンスを舞台に、少年少女たちが不気味な裏側の世界（Upside Down）の脅威に立ち向かうSFホラー・アドベンチャー。シーズン5では、世界を滅ぼそうとする宿敵ヴェクナとの最終決戦が描かれます。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">最終回で見せたオマージュと伏線回収</span>
+          80年代のSF映画や名作RPGへのオマージュが至るところに散りばめられており、細かいイースターエッグを発見する楽しさがあります。長年の伏線がどのように回収されたかについて、同僚と意見を交わすと非常に盛り上がります。
+        </li>
+        <li>
+          <span class="point-title">メインキャストの成長と感慨深さ</span>
+          シーズン1開始時は子供だった俳優陣が、シーズン5ですっかり大人になり、その成長ぶりが演技の厚みと相まってファンの胸を打っています。撮影の裏話やキャラクターの結末について語り合うのが定番のトピックです。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Did you happen to catch the finale of Stranger Things over the weekend? I am still trying to process that mind-blowing ending!"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">happen to</code>：たまたま〜する、ひょんなことから〜する</li>
+            <li><code class="term">catch</code>：（映画やテレビ番組などを）観る、間に合う</li>
+            <li><code class="term">process</code>：（ショックなことや衝撃的な情報を）頭の中で整理する、受け止める</li>
+            <li><code class="term">mind-blowing</code>：信じられないほどすごい、度肝を抜く</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "Looking back at all five seasons, which character arc do you think was the most satisfying and well-written?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">Looking back at</code>：〜を振り返ると</li>
+            <li><code class="term">character arc</code>：キャラクターの成長物語、心理的変化の軌跡</li>
+            <li><code class="term">satisfying</code>：満足のいく、見応えのある</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>同僚の熱い考察に深く共感するときの相槌</h4>
+        <blockquote class="en-phrase">
+          "Spot on! That twist completely caught me off guard, and I love how everything came full circle."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">Spot on</code>：全くその通り、的を射ている</li>
+            <li><code class="term">catch off guard</code>：不意を突く、油断しているところを襲う</li>
+            <li><code class="term">come full circle</code>：元の場所に戻ってくる、綺麗に完結する、円環を閉じる</li>
+          </ul>
+        </div>
+
+        <h4>少し違った視点をユーモラスに返すときの相槌</h4>
+        <blockquote class="en-phrase">
+          "That is a fair point, though I was secretly rooting for a totally different fate for them."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">fair point</code>：もっともな意見、確かにそうだね</li>
+            <li><code class="term">secretly</code>：ひそかに、心の中では</li>
+            <li><code class="term">root for</code>：〜を応援する、〜の味方をする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2026-12-28 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
