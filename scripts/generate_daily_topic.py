@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Daily US Workplace Icebreaker generator for GitHub Actions + GitHub Pages.
 
-Fetches trending US movies/TV shows via Gemini API with Google Search grounding,
-avoids titles covered in the past 30 days (past_topics.md), writes both
-daily_topics/YYYY-MM-DD_topic.md and daily_topics/YYYY-MM-DD_topic.html,
+Fetches trending US movies/TV shows via Gemini API (free-tier friendly, no search
+grounding by default), avoids titles covered in the past 30 days (past_topics.md),
+writes both daily_topics/YYYY-MM-DD_topic.md and daily_topics/YYYY-MM-DD_topic.html,
 appends the topic to past_topics.md, and rebuilds index.html.
 """
 
@@ -32,9 +32,11 @@ DEFAULT_MODELS = [
     "gemini-3.8-flash",
 ]
 
-# Wait times (seconds) between retries when 429 RESOURCE_EXHAUSTED occurs.
-SEARCH_RETRY_DELAYS = (30,)
-FALLBACK_RETRY_DELAYS = (30, 60)
+# Per-request HTTP timeout in milliseconds (45 seconds) so calls never hang.
+REQUEST_TIMEOUT_MS = 45_000
+# Number of full rounds across all candidate models, and wait between rounds.
+MAX_ROUNDS = 2
+ROUND_RETRY_DELAY_SECONDS = 15
 
 
 def today_jst() -> datetime:
@@ -62,41 +64,22 @@ def load_recent_topics(days: int = 30) -> list[str]:
     return recent
 
 
-def build_prompt(date_str: str, recent_topics: list[str], use_search: bool = True) -> str:
+def build_prompt(date_str: str, recent_topics: list[str]) -> str:
     if recent_topics:
         exclusion_block = "\n".join(f"- {item}" for item in recent_topics)
     else:
         exclusion_block = "（なし）"
 
-    if use_search:
-        research_instruction = (
-            "Google検索を使って、米国の最新ストリーミングチャート（FlixPatrol / Netflix Top 10 / "
-            "HBO Max / Apple TV+ / Prime Video / Disney+）および最新の米国興行・エンタメニュースを調査し、"
-            "今まさにアメリカの職場で話題になっている映画またはドラマを**1本だけ**選定してください。"
-        )
-        grounding_note = (
-            "- 事実関係は必ずGoogle検索で裏付けを取り、存在しない作品や古い話題を最新のように書かないでください。"
-        )
-    else:
-        research_instruction = (
-            "米国の主要ストリーミングサービス（Netflix / HBO Max / Apple TV+ / Prime Video / Disney+）"
-            "や米国興行・エンタメ界で近年・直近に大きな話題となっている映画またはドラマを、"
-            "アメリカの職場で雑談ネタとして盛り上がりやすい観点から**1本だけ**選定してください。"
-        )
-        grounding_note = (
-            "- 存在しない作品や架空の配信日・キャストを捏造せず、確実に実在する作品と広く知られている話題・評価に基づいて書いてください。"
-        )
-
     return f"""あなたは米国駐在・外資系ビジネスパーソン向けのトレンドリサーチャー兼英語コーチです。
 本日は {date_str}（日本時間）です。
 
-{research_instruction}
+米国の主要ストリーミングサービス（Netflix / HBO Max / Apple TV+ / Prime Video / Disney+）や米国興行・エンタメ界で近年・直近に大きな話題となっている映画またはドラマを、アメリカの職場で雑談ネタとして盛り上がりやすい観点から**1本だけ**選定してください。
 
 【過去30日間に扱った作品（これらとは重複させないこと）】
 {exclusion_block}
 
 選定した作品について、SNS反応・ミーム・議論ポイント、および邦題・日本での配信／公開状況も踏まえたうえで、以下のJSONスキーマに厳密に従って日本語（英語フレーズ部分のみ自然なアメリカ英語）で出力してください。
-前置きや説明文は書かず、有効なJSONオブジェクトのみを ```json ... ``` で囲んで返してください。
+前置きや説明文は書かず、有効なJSONオブジェクトのみを返してください。
 
 ```json
 {{
@@ -150,7 +133,7 @@ def build_prompt(date_str: str, recent_topics: list[str], use_search: bool = Tru
 
 注意点:
 - 各フレーズの `vocab` には、その英文に含まれるネイティブ特有のイディオム、口語表現、スラング、頻出しない単語など、日本の英語学習者が直感的に意味を取りにくい表現を3〜5個ピックアップして丁寧に解説してください。
-{grounding_note}
+- 存在しない作品や架空の配信日・キャストを捏造せず、確実に実在する作品と広く知られている話題・評価に基づいて書いてください。
 """
 
 
@@ -191,63 +174,109 @@ def validate_topic_data(data: dict[str, Any]) -> None:
         raise ValueError("phrases.reactions must contain at least 2 items.")
 
 
-def is_rate_limit_error(exc: Exception) -> bool:
+def is_transient_error(exc: Exception) -> bool:
+    """Return True for transient errors (429, 503, 500, 504, timeouts) worth failing over / retrying."""
     code = getattr(exc, "code", None)
-    if code == 429:
+    if code in {408, 429, 500, 502, 503, 504}:
         return True
-    msg = str(exc)
-    return "429" in msg or "RESOURCE_EXHAUSTED" in msg
+    msg = str(exc).upper()
+    return any(
+        token in msg
+        for token in (
+            "429",
+            "RESOURCE_EXHAUSTED",
+            "503",
+            "UNAVAILABLE",
+            "504",
+            "DEADLINE_EXCEEDED",
+            "TIMEOUT",
+            "TIMED OUT",
+        )
+    )
 
 
-def compute_retry_wait(exc: Exception, default_seconds: int) -> int:
-    """Use server-suggested retryDelay if present (clamped to 30-90s), else default."""
-    msg = str(exc)
-    match = re.search(r"(?:retryDelay['\"]?\s*[:=]\s*['\"]?|retry in\s+)(\d+(?:\.\d+)?)s", msg, re.IGNORECASE)
-    if match:
-        suggested = int(float(match.group(1))) + 2
-        return max(30, min(suggested, 90))
-    return default_seconds
+def create_gemini_client(api_key: str) -> Any:
+    """Create a Gemini client with strict per-request timeout and no hidden SDK retry hangs."""
+    from google import genai
+    from google.genai import types
+
+    http_kwargs: dict[str, Any] = {"timeout": REQUEST_TIMEOUT_MS}
+    if hasattr(types, "HttpRetryOptions"):
+        # Disable hidden multi-minute SDK retries so 429/503 immediately fails over to the next model.
+        http_kwargs["retry_options"] = types.HttpRetryOptions(attempts=1)
+
+    return genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(**http_kwargs),
+    )
 
 
-def generate_with_backoff(
+def generate_across_models(
     client: Any,
-    model_name: str,
+    models_to_try: list[str],
     contents: str,
     config: Any,
-    retry_delays: tuple[int, ...],
-    mode_label: str,
-) -> str:
-    """Call Gemini generate_content with 30-60s backoff on 429 RESOURCE_EXHAUSTED."""
-    total_attempts = 1 + len(retry_delays)
-    for attempt in range(total_attempts):
-        try:
-            print(
-                f"[info] Calling {model_name} ({mode_label}, attempt {attempt + 1}/{total_attempts})"
-            )
-            response = client.models.generate_content(
-                model=model_name,
-                contents=contents,
-                config=config,
-            )
-            if response.text:
-                return response.text
-            raise RuntimeError(f"Empty response from {model_name} ({mode_label})")
-        except Exception as exc:  # noqa: BLE001
-            if is_rate_limit_error(exc) and attempt < len(retry_delays):
-                wait_sec = compute_retry_wait(exc, retry_delays[attempt])
+    label: str,
+) -> tuple[str, str]:
+    """Try each model in order; on 429/503/timeout immediately fail over to the next model."""
+    last_error: Exception | None = None
+
+    for round_idx in range(1, MAX_ROUNDS + 1):
+        round_had_transient = False
+        for model_name in models_to_try:
+            started = time.monotonic()
+            try:
                 print(
-                    f"[warn] 429 RESOURCE_EXHAUSTED on {model_name} ({mode_label}): {exc}\n"
-                    f"[info] Waiting {wait_sec}s before retry...",
-                    file=sys.stderr,
+                    f"[info] Calling {model_name} ({label}, round {round_idx}/{MAX_ROUNDS}, "
+                    f"timeout={REQUEST_TIMEOUT_MS // 1000}s)",
+                    flush=True,
                 )
-                time.sleep(wait_sec)
-                continue
-            raise
-    raise RuntimeError(f"Exhausted retries for {model_name} ({mode_label})")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=config,
+                )
+                elapsed = time.monotonic() - started
+                if response.text:
+                    print(
+                        f"[info] Succeeded with {model_name} ({label}) in {elapsed:.1f}s",
+                        flush=True,
+                    )
+                    return response.text, model_name
+                raise RuntimeError(f"Empty response from {model_name} ({label})")
+            except Exception as exc:  # noqa: BLE001
+                elapsed = time.monotonic() - started
+                last_error = exc
+                if is_transient_error(exc):
+                    round_had_transient = True
+                    print(
+                        f"[warn] Transient error on {model_name} after {elapsed:.1f}s "
+                        f"(switching immediately to next model): {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                else:
+                    print(
+                        f"[warn] Model {model_name} failed after {elapsed:.1f}s: {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+
+        if round_idx < MAX_ROUNDS and round_had_transient:
+            print(
+                f"[info] All models hit transient errors in round {round_idx}; "
+                f"waiting {ROUND_RETRY_DELAY_SECONDS}s before round {round_idx + 1}...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(ROUND_RETRY_DELAY_SECONDS)
+        elif round_idx < MAX_ROUNDS:
+            break
+
+    raise RuntimeError(f"All Gemini models failed ({label}). Last error: {last_error}")
 
 
 def call_gemini(date_str: str, recent_topics: list[str]) -> dict[str, Any]:
-    from google import genai
     from google.genai import types
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -257,114 +286,51 @@ def call_gemini(date_str: str, recent_topics: list[str]) -> dict[str, Any]:
             "Add it to GitHub Repository Secrets (Settings -> Secrets and variables -> Actions)."
         )
 
-    client = genai.Client(api_key=api_key)
+    client = create_gemini_client(api_key)
 
     env_model = os.environ.get("GEMINI_MODEL", "").strip()
     candidate_models = [env_model] + DEFAULT_MODELS if env_model else list(DEFAULT_MODELS)
     seen: set[str] = set()
     models_to_try = [m for m in candidate_models if m and not (m in seen or seen.add(m))]
 
-    last_error: Exception | None = None
-    raw_text: str | None = None
-    used_model: str | None = None
-    used_search = False
-
-    # Pass 1: Try with Google Search grounding enabled.
-    search_prompt = build_prompt(date_str, recent_topics, use_search=True)
-    search_config = types.GenerateContentConfig(
-        tools=[types.Tool(google_search=types.GoogleSearch())],
+    # Always run with google_search=OFF on the free tier to avoid grounding 429s.
+    prompt = build_prompt(date_str, recent_topics)
+    gen_config = types.GenerateContentConfig(
+        response_mime_type="application/json",
         temperature=0.4,
     )
-    saw_search_rate_limit = False
 
-    for model_name in models_to_try:
-        try:
-            raw_text = generate_with_backoff(
-                client=client,
-                model_name=model_name,
-                contents=search_prompt,
-                config=search_config,
-                retry_delays=SEARCH_RETRY_DELAYS,
-                mode_label="google_search=ON",
-            )
-            used_model = model_name
-            used_search = True
-            break
-        except Exception as exc:  # noqa: BLE001
-            if is_rate_limit_error(exc):
-                saw_search_rate_limit = True
-            print(
-                f"[warn] Model {model_name} failed with google_search=ON: {exc}",
-                file=sys.stderr,
-            )
-            last_error = exc
-
-    # Pass 2: If Pass 1 failed (e.g., 429 due to free-tier Google Search grounding limits),
-    # retry with Google Search grounding disabled and JSON output enforced.
-    if not raw_text:
-        if saw_search_rate_limit:
-            print(
-                "[info] 429 occurred with Google Search grounding; "
-                "falling back to generation WITHOUT Google Search grounding.",
-                file=sys.stderr,
-            )
-        else:
-            print(
-                "[info] Grounded generation failed; "
-                "falling back to generation WITHOUT Google Search grounding.",
-                file=sys.stderr,
-            )
-
-        fallback_prompt = build_prompt(date_str, recent_topics, use_search=False)
-        fallback_config = types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.4,
-        )
-
-        for model_name in models_to_try:
-            try:
-                raw_text = generate_with_backoff(
-                    client=client,
-                    model_name=model_name,
-                    contents=fallback_prompt,
-                    config=fallback_config,
-                    retry_delays=FALLBACK_RETRY_DELAYS,
-                    mode_label="google_search=OFF",
-                )
-                used_model = model_name
-                used_search = False
-                break
-            except Exception as exc:  # noqa: BLE001
-                print(
-                    f"[warn] Model {model_name} failed with google_search=OFF: {exc}",
-                    file=sys.stderr,
-                )
-                last_error = exc
-
-    if not raw_text or not used_model:
-        raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
-
-    print(f"[info] Generation succeeded with {used_model} (google_search={'ON' if used_search else 'OFF'})")
+    raw_text, used_model = generate_across_models(
+        client=client,
+        models_to_try=models_to_try,
+        contents=prompt,
+        config=gen_config,
+        label="google_search=OFF",
+    )
 
     try:
         return extract_json(raw_text)
     except Exception as parse_err:  # noqa: BLE001
-        print(f"[warn] Initial JSON parse failed ({parse_err}); attempting repair...", file=sys.stderr)
+        print(
+            f"[warn] Initial JSON parse failed ({parse_err}); attempting repair...",
+            file=sys.stderr,
+            flush=True,
+        )
         repair_prompt = (
             "以下のテキストを、内容を変えずに有効な単一のJSONオブジェクトのみへ整形してください。"
             "余計な解説は出力せず、JSONだけを返してください。\n\n"
             f"{raw_text}"
         )
-        repair_text = generate_with_backoff(
+        repair_models = [used_model] + [m for m in models_to_try if m != used_model]
+        repair_text, _ = generate_across_models(
             client=client,
-            model_name=used_model,
+            models_to_try=repair_models,
             contents=repair_prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 temperature=0.0,
             ),
-            retry_delays=FALLBACK_RETRY_DELAYS,
-            mode_label="json_repair",
+            label="json_repair",
         )
         return extract_json(repair_text)
 
