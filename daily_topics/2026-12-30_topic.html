@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2026-12-30 US Workplace Icebreaker — Squid Game Season 3</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    header.hero .subtitle {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 0.94rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-grid dd {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    p { margin: 0.5rem 0; }
+
+    ol.points {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+
+    .point-title {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 0 0 0.45rem;
+    }
+
+    .vocab-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2026-12-30_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2026-12-30</div>
+      <h1><em>Squid Game Season 3</em></h1>
+      <p class="subtitle">邦題：『イカゲーム シーズン3』 ／ Netflix独占配信中（2026年12月26日配信開始）</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>Squid Game Season 3</em>（『イカゲーム シーズン3』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>Netflix独占配信中（2026年12月26日配信開始）</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>世界的な社会現象となったサバイバルスリラーの最終章が、年末のホリデーシーズンに突如Netflixで世界同時配信され、SNS上で結末を巡る考察やミームが爆発的に拡散しているため。完結に向けた怒涛の展開が連日トレンドのトップを独占しています。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>前シーズンまでのデスゲームの惨劇を生き延びた主人公ソン・ギフンが、すべての黒幕である組織の壊滅とゲームの完全終結を果たすべく、再び命懸けの戦いに身を投じる最終決戦を描く心理サスペンス。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">最終章ならではの予想を裏切るどんでん返し</span>
+          これまでのセオリーが全く通用しない最終ステージの構造や、予想外のキャラクターの再登場がネット上で激しい議論を呼んでおり、どこまでが伏線だったのかで大盛り上がりしています。
+        </li>
+        <li>
+          <span class="point-title">ギフンが下す究極の moral dilemma（倫理的ジレンマ）</span>
+          極限状態の中でギフンが迫られる選択が非常に重く、「あなたならどうする？」というディスカッションのネタとして職場で同僚と熱く語り合える最高のトピックになっています。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Did anyone manage to binge-watch the final season of Squid Game over the holidays, or was I the only one glued to the screen?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">manage to</code>：なんとか～やり遂げる</li>
+            <li><code class="term">binge-watch</code>：一気見する</li>
+            <li><code class="term">glued to the screen</code>：画面に釘付けになる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "Without giving away any spoilers, how do you feel about how they wrapped up the whole series?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">give away</code>：（ネタなどを）ばらす、明かす</li>
+            <li><code class="term">wrap up</code>：締めくくる、完結させる</li>
+            <li><code class="term">how do you feel about...</code>：～についてどう思う？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>同感してさらに盛り上がるとき</h4>
+        <blockquote class="en-phrase">
+          "Totally, that plot twist completely threw me off guard, and I honestly didn&#x27;t see that coming at all."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">plot twist</code>：物語の急展開、どんでん返し</li>
+            <li><code class="term">throw someone off guard</code>：意表を突く、油断を突く</li>
+            <li><code class="term">see that coming</code>：それが起こるのを予想する</li>
+          </ul>
+        </div>
+
+        <h4>意見が分かれて相手に詳しく聞くとき</h4>
+        <blockquote class="en-phrase">
+          "That&#x27;s a fair point, but I&#x27;m curious what made you interpret that ending in such a completely different way."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">fair point</code>：もっともな意見、確かにそうだね</li>
+            <li><code class="term">I&#x27;m curious</code>：ちょっと気になるんだよね</li>
+            <li><code class="term">interpret</code>：解釈する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2026-12-30 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
