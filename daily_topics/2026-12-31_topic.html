@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2026-12-31 US Workplace Icebreaker — The Last of Us</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    header.hero .subtitle {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 0.94rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-grid dd {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    p { margin: 0.5rem 0; }
+
+    ol.points {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+
+    .point-title {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 0 0 0.45rem;
+    }
+
+    .vocab-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2026-12-31_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2026-12-31</div>
+      <h1><em>The Last of Us</em></h1>
+      <p class="subtitle">邦題：『The Last of Us』 ／ Maxで配信中</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>The Last of Us</em>（『The Last of Us』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>Maxで配信中</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>原作ゲームの続編に基づくシーズン2が、緻密な心理描写と容赦ない展開で再び全米のTVファンの間で激しい議論を巻き起こしているため。特に各エピソードの衝撃的な結末やキャラクターの決断がSNSで連日トレンド入りしています。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>寄生菌のパンデミックによって文明が崩壊したアメリカを舞台に、辛い過去を持つ密輸業者ジョエルと、免疫を持つ少女エリーが過酷な旅を続けるサバイバルドラマ。人類の存亡と個人の尊厳をかけた極限の選択を描きます。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">シーズン2前半のあまりにも衝撃的な展開と賛否両論の心理描写</span>
+          原作ゲームでも物議を醸したエピソードがドラマ版でいかに再現・昇華されたか。視聴者の間で「登場人物の選択は正しかったのか」を巡り、ランチ休憩などで熱い議論が交わされています。
+        </li>
+        <li>
+          <span class="point-title">圧倒的なプロダクション価値とゲーム版へのリスペクト</span>
+          細部までこだわり抜いたポストアポカリプスの世界観や、名シーンのカメラワークの忠実な再現度。さらに新キャストの演技力が映画並みだと絶賛されています。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Did you manage to catch the latest episode of The Last of Us over the weekend? I&#x27;m still trying to process that ending."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">manage to</code>：なんとか～やり遂げる</li>
+            <li><code class="term">catch</code>：（テレビ番組などを）観る</li>
+            <li><code class="term">over the weekend</code>：週末の間に</li>
+            <li><code class="term">process</code>：（ショックな出来事や情報を）消化する、受け止める</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "Knowing how brutal and emotionally draining the story gets, how do you think you would survive a world like that?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">brutal</code>：残虐な、容赦のない</li>
+            <li><code class="term">emotionally draining</code>：精神的に疲弊させられる、気力を奪う</li>
+            <li><code class="term">survive</code>：生き延びる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>同感してさらに深掘りするとき</h4>
+        <blockquote class="en-phrase">
+          "Right? It totally wrecks you, but you just can&#x27;t look away from the screen."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">Right?</code>：まさにそうだよね、そうだよなあ</li>
+            <li><code class="term">wrecks you</code>：精神的にボコボコにする、ひどく打ちのめす</li>
+            <li><code class="term">look away</code>：目を背ける</li>
+          </ul>
+        </div>
+
+        <h4>相手の意見に驚きを示しつつ返すとき</h4>
+        <blockquote class="en-phrase">
+          "That&#x27;s a bold take, but I can totally see why you&#x27;d feel that way."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">bold take</code>：大胆な意見、思い切った見方</li>
+            <li><code class="term">totally see why</code>：なぜそう感じるのか完全に理解できる</li>
+            <li><code class="term">feel that way</code>：そのように感じる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2026-12-31 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
