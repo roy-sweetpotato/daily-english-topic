@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>2027-01-02 US Workplace Icebreaker — Interstellar</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2428;
+      --muted: #586069;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5e0d5;
+      --quote-bg: #faf8f4;
+      --vocab-bg: #f8fafc;
+      --vocab-border: #dbe3ec;
+      --code-bg: #eef2f6;
+      --code-text: #0f3d6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #f9fafb;
+      padding: 1.85rem 1.85rem 1.65rem;
+      border-radius: 16px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    header.hero .subtitle {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 0.94rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.18rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.45rem;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      width: 6px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-grid dd {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    p { margin: 0.5rem 0; }
+
+    ol.points {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    ol.points li { margin-bottom: 1rem; }
+    ol.points li:last-child { margin-bottom: 0; }
+
+    .point-title {
+      display: block;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .phrase-block { margin-bottom: 1.5rem; }
+    .phrase-block:last-child { margin-bottom: 0; }
+
+    blockquote.en-phrase {
+      margin: 0.5rem 0 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .vocab-box {
+      background: var(--vocab-bg);
+      border: 1px solid var(--vocab-border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .vocab-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 0 0 0.45rem;
+    }
+
+    .vocab-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-list li { margin-bottom: 0.35rem; }
+    .vocab-list li:last-child { margin-bottom: 0; }
+
+    code.term {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem 2.5rem; }
+      header.hero, section.card { padding: 1.2rem; }
+      header.hero h1 { font-size: 1.38rem; }
+      .meta-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+      .meta-grid dt { margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../index.html">← 一覧に戻る</a>
+      <a href="2027-01-02_topic.md">Markdown版</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">US WORKPLACE ICEBREAKER · 2027-01-02</div>
+      <h1><em>Interstellar</em></h1>
+      <p class="subtitle">邦題：『インターステラー』 ／ Prime Video / Paramount+にて配信中（劇場再公開や各サブスクでのリバイバルヒットに伴い話題再燃中）</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="tag"></span>今日の1本</h2>
+      <dl class="meta-grid">
+        <dt>原題（邦題）</dt>
+        <dd><em>Interstellar</em>（『インターステラー』）</dd>
+        <dt>配信媒体・公開状況</dt>
+        <dd>Prime Video / Paramount+にて配信中（劇場再公開や各サブスクでのリバイバルヒットに伴い話題再燃中）</dd>
+        <dt>なぜ今アメリカで話題か</dt>
+        <dd>IMAX再上映や映画ファンコミュニティにおける科学的考証の再評価により、SF映画の最高峰として再び大きな注目を集めています。緻密な物理描写や圧倒的な映像美を巡る議論がSNS上で絶えません。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>30秒あらすじ（ネタバレなし）</h2>
+      <p>地球の環境悪化により人類滅亡の危機が迫る近未来、元NASAのパイロットであるクーパーが、居住可能な新たな惑星を探すため、未知のワームホールを通じて宇宙の彼方へと旅立つ壮大なSFドラマ。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>盛り上がる特徴的なシーン・話題ポイント（2点）</h2>
+      <ol class="points">
+        <li>
+          <span class="point-title">時空を超える親子の絆と圧倒的なエモーショナルな演出</span>
+          重力の違いによって地球上の時間とは異なる速度で流れる惑星での過酷な探査や、離れて暮らす娘から届くメッセージ動画を涙ながらに見つめるシーンなど、科学的ハードSFでありながら強烈な人間ドラマが描かれている点が社内の映画ファンの間で熱く語り合われています。
+        </li>
+        <li>
+          <span class="point-title">ハンス・ジマーによる象徴的なパイプオルガンの音楽と音響デザイン</span>
+          圧倒的なスケールの宇宙空間を描き出したビジュアルに加え、地鳴りのようなパイプオルガンのサウンドトラックが観る者を強烈に没入させる点について、自宅での鑑賞環境やオーディオ機器のこだわりを含めた盛り上がりやすい雑談ネタとなっています。
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="tag"></span>そのまま使える英語Ice Breakフレーズ</h2>
+
+      <div class="phrase-block">
+        <h3>1. 会議冒頭で軽く振る一言（20秒で終わる表現）</h3>
+        <blockquote class="en-phrase">
+          "Did anyone else get sucked into rewatching Interstellar over the weekend, or is it just me?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">get sucked into</code>：夢中になる、引き込まれる</li>
+            <li><code class="term">rewatching</code>：見直すこと、再鑑賞</li>
+            <li><code class="term">or is it just me</code>：自分だけだろうか？（同意を求める口語表現）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>2. ディナーで話を広げる質問（相手に語ってもらう表現）</h3>
+        <blockquote class="en-phrase">
+          "If you had to embark on a one-way mission through a wormhole like Cooper, would you actually take the leap?"
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">embark on</code>：乗り出す、始める</li>
+            <li><code class="term">one-way mission</code>：片道切符の任務、帰還予定のないミッション</li>
+            <li><code class="term">take the leap</code>：思い切って飛び込む、決断する</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phrase-block">
+        <h3>3. 相手が熱く語ってくれたときの自然な相槌（2パターン）</h3>
+
+        <h4>音楽や音響の迫力に大きく共感する時</h4>
+        <blockquote class="en-phrase">
+          "Totally, that pipe organ score alone is enough to give you chills in a proper theater."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">totally</code>：全くその通り、完全に同感だ</li>
+            <li><code class="term">score</code>：映画の音楽、劇伴</li>
+            <li><code class="term">give you chills</code>：鳥肌が立つ</li>
+          </ul>
+        </div>
+
+        <h4>科学的なストーリーや難解な展開について語り合う時</h4>
+        <blockquote class="en-phrase">
+          "Right? The time dilation physics bit always bends my mind no matter how many times I watch it."
+        </blockquote>
+        <div class="vocab-box">
+          <p class="vocab-title">語句・イディオム解説</p>
+          <ul class="vocab-list">
+            <li><code class="term">right?</code>：だよなぁ、そうだよね（強い同調）</li>
+            <li><code class="term">time dilation</code>：時間膨張（相対性理論の効果）</li>
+            <li><code class="term">bends my mind</code>：頭がクラクラする、思考が追いつかなくなるほど驚かされる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Daily US Icebreaker · Generated on 2027-01-02 (Asia/Tokyo) · <a href="../index.html">アーカイブ一覧</a>
+    </footer>
+  </div>
+</body>
+</html>
